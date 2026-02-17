@@ -1,0 +1,13 @@
+# Local .terraform directory
+.terraform/
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+
+# Ignore any local .env or secret files
+.env
+*.tfvars
