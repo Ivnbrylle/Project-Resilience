@@ -4,44 +4,7 @@ A production-grade, fault-tolerant infrastructure deployed on AWS using Terrafor
 
 ## Architecture Diagram
 
-```
-                           ┌─────────────────────────────────────────────────────────────────┐
-                           │                         AWS Cloud                               │
-                           │                    Region: ap-southeast-1                       │
-                           │  ┌─────────────────────────────────────────────────────────┐   │
-                           │  │                  VPC (10.0.0.0/16)                       │   │
-                           │  │                                                          │   │
-        Internet ──────────┼──┼────► Internet Gateway ────► Application Load Balancer   │   │
-                           │  │                              (Public Subnets)            │   │
-                           │  │   ┌──────────────────┐    ┌──────────────────┐          │   │
-                           │  │   │ Public Subnet 1  │    │ Public Subnet 2  │          │   │
-                           │  │   │  10.0.1.0/24     │    │  10.0.2.0/24     │          │   │
-                           │  │   │     (AZ-1)       │    │     (AZ-2)       │          │   │
-                           │  │   └────────┬─────────┘    └──────────────────┘          │   │
-                           │  │            │                                             │   │
-                           │  │       NAT Gateway                                        │   │
-                           │  │            │                                             │   │
-                           │  │   ┌────────▼─────────┐    ┌──────────────────┐          │   │
-                           │  │   │ Private App      │    │ Private App      │          │   │
-                           │  │   │ Subnet 1         │    │ Subnet 2         │          │   │
-                           │  │   │ 10.0.3.0/24      │    │ 10.0.4.0/24      │          │   │
-                           │  │   │ ┌──────────────┐ │    │ ┌──────────────┐ │          │   │
-                           │  │   │ │  EC2 (ASG)   │ │    │ │  EC2 (ASG)   │ │          │   │
-                           │  │   │ └──────────────┘ │    │ └──────────────┘ │          │   │
-                           │  │   └────────┬─────────┘    └────────┬─────────┘          │   │
-                           │  │            │                       │                     │   │
-                           │  │   ┌────────▼─────────┐    ┌────────▼─────────┐          │   │
-                           │  │   │ Private DB       │    │ Private DB       │          │   │
-                           │  │   │ Subnet 1         │    │ Subnet 2         │          │   │
-                           │  │   │ 10.0.5.0/24      │    │ 10.0.6.0/24      │          │   │
-                           │  │   │ ┌──────────────┐ │    │ ┌──────────────┐ │          │   │
-                           │  │   │ │ RDS Primary  │◄┼────┼►│ RDS Standby  │ │          │   │
-                           │  │   │ │   (MySQL)    │ │    │ │  (Multi-AZ)  │ │          │   │
-                           │  │   │ └──────────────┘ │    │ └──────────────┘ │          │   │
-                           │  │   └──────────────────┘    └──────────────────┘          │   │
-                           │  └─────────────────────────────────────────────────────────┘   │
-                           └─────────────────────────────────────────────────────────────────┘
-```
+![Project Resilience AWS Architecture](assets/resilience_architecture.png)
 
 ## Architecture Overview
 
@@ -76,6 +39,8 @@ A production-grade, fault-tolerant infrastructure deployed on AWS using Terrafor
 
 ```
 Project-Resilience/
+├── assets/
+│   └── resilience_architecture.png  # Architecture diagram image
 ├── provider.tf      # AWS provider configuration
 ├── variables.tf     # Input variables (CIDR blocks, region)
 ├── network.tf       # VPC, subnets, gateways, route tables
